@@ -1,13 +1,18 @@
 import { MedicationModel } from "../models/medicationModel.js";
 export const MedicationController = {
-async getAll(req, res) {
-try {
-const meds = await MedicationModel.getAll();
-res.json(meds);
-} catch (err) {
-res.status(500).json({ error: err.message });
-}
-},
+
+     async getAll(req, res) {
+    try {
+      const search = req.query.search || "";
+      const page = parseInt(req.query.page) || 1;
+      const limit = parseInt(req.query.limit) || 10;
+
+      const meds = await MedicationModel.getAll({ search, page, limit });
+      res.json(meds);
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  },
 async getById(req, res) {
 try {
 const med = await MedicationModel.getById(req.params.id);
@@ -40,4 +45,15 @@ res.json({ message: "Deleted successfully" });
 res.status(400).json({ error: err.message });
 }
 },
+
+async Total(req, res) {
+    try {
+      const total = await MedicationModel.Total();
+      res.json({ total });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  },
+
+
 };
